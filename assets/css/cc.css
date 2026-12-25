@@ -72,7 +72,7 @@ html[lang=en] .vp-fl-t{flex-basis:15.5em}
 @media (max-width:359px){ .vp-trial{padding:22px 20px} .vp-nums>div{padding-left:12px} .vp-nums span{font-size:11px; letter-spacing:.04em} }
 
 /* ===== сервис: тарифы — две карточки рядом (≤760 — одна под другой). Пробный период подсвечен: электрик-грань, свечение, цифры градиентом,
-   кнопка в бота; подписка спокойнее: тусклая грань, почти без свечения, значения «стеклом», метка «Скоро». Строки — значение крупно, подпись микро-капсом ===== */
+   кнопка в бота; подписка спокойнее: тусклая грань, почти без свечения, значения «стеклом», метка «Позже». Строки — значение крупно, подпись микро-капсом ===== */
 .vp-plans .neb .br{left:94%; top:72%}
 .vp-cmp{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px; margin-top:clamp(40px,5vw,72px)}
 .vp-tc{display:flex; flex-direction:column; padding:clamp(24px,3vw,36px)}
@@ -373,9 +373,24 @@ html.js body:has(#rm-loading:not([hidden])) :is(.rm-sec>.neb,.rm-sec>.cst,.rm-fi
 .rm-lead{margin-top:22px}
 .rm-c-leo{right:9%; top:32%; width:clamp(140px,12vw,180px); rotate:-5deg; opacity:.15}
 @media (min-width:1000px){ .rm-c-leo{display:block} }
+/* вкладка, где есть только «Готово» (расширение): одна колонка во всю ширину — карточки в три ряда, как новости */
+@media (min-width:981px){
+  .rm-board:not(:has(> .rm-col:not([data-status="done"]) > .rm-list)) .rm-list{display:grid; grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+
+/* ===== новости: три последние записи под заголовком. Разметка статичная (JS не нужен), карточки — те же .rm-card ===== */
+.rm-news{margin-top:clamp(28px,3.4vw,44px)}
+.rm-nl{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; margin:14px 0 0; padding:0; list-style:none}
+.rm-nl time{display:block; margin-bottom:8px; font-size:12px; line-height:1.4; color:var(--text-2); font-variant-numeric:tabular-nums}
+@media (max-width:980px){ .rm-nl{grid-template-columns:minmax(0,1fr); gap:10px} }
+
 .rm-sec{padding-top:0}
 html:not(.js) .rm-sec{padding-bottom:0}   /* без JS доски нет — только карточка-сообщение */
-.rm-sec .neb .tl{left:4%; top:26%} .rm-sec .neb .br{left:92%; top:64%}
+/* доски нет (без JS или ошибка загрузки): секция короткая, её свет лёг бы на карточки новостей и гасил текст */
+html:not(.js) .rm-sec>.neb{display:none}
+.rm-sec:has(#rm-error:not([hidden]))>.neb{display:none}   /* отдельным правилом: браузер без :has() не потеряет первое */
+/* короткая вкладка («Расширение», «OutSky VPN»): в процентах пятно поднялось бы на карточки новостей и гасило текст — держим его ниже края */
+.rm-sec .neb .tl{left:4%; top:max(26%,500px)} .rm-sec .neb .br{left:92%; top:64%}
 .rm-c-umi{left:calc((100% - 1180px) / 4 - 21px); top:34%; width:42px; rotate:-8deg; opacity:.15}
 @media (min-width:1320px){ .rm-c-umi{display:block} }
 /* вкладки продуктов (если продуктов больше одного): выбранная — залитая, как кнопки приложения, с электрик-краем */
